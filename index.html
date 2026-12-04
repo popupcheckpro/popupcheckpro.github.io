@@ -1407,7 +1407,7 @@
               </a>
             </div>
           </div>
-          <!-- Protection Score Gauge -->
+          <!-- Pop-up Test Result Indicator -->
           <div class="ppc-gauge-card">
             <div class="ppc-gauge-wrap">
               <svg class="ppc-gauge-svg" viewBox="0 0 120 120">
@@ -1503,10 +1503,10 @@
                 <span class="ppc-pr-tag">PR / 推奨ツール</span>
               </div>
               <h3 id="ppcUpgradeTitle" class="ppc-upgrade-title">
-                Google Chromeに「広告＆ポップアップブロック拡張機能」を追加して完全防御
+                ブラウザ拡張機能で一部の迷惑広告を減らす
               </h3>
               <p id="ppcUpgradeDesc" class="ppc-upgrade-desc">
-                標準のポップアップブロックをすり抜けるDOMオーバーレイ広告・動画前広告・不正リダイレクトを自動遮断し、通信速度とプライバシーを保護します。
+                広告ブロック拡張機能は、一部のページ内広告や不要なリダイレクトを減らすのに役立つ場合があります。インストール前に提供元、機能、要求権限をご確認ください。
               </p>
               <div id="ppcUpgradePerks" class="ppc-upgrade-perks">
                 <span>✓ ワンクリック拡張機能追加</span>
@@ -1796,7 +1796,7 @@
         },
         {
           q: 'この診断ツールは安全ですか？個人情報は送信されますか？',
-          a: 'はい、完全に安全です。すべての診断テストはお使いのブラウザ内（クライアントサイド）のみで実行され、閲覧履歴や個人情報が外部サーバーへ送信・保存されることは一切ありません。'
+          a: 'ポップアップ診断はブラウザ内で実行され、テスト結果を当サイトへ送信しません。ただし、ページではサイト運用・分析のための外部リソースが読み込まれる場合があります。詳しくはプライバシーポリシーをご確認ください。'
         }
       ];
 
@@ -2092,45 +2092,33 @@
         if (gapReportBox) gapReportBox.classList.remove('show');
         if (greenSafeBox) greenSafeBox.classList.remove('show');
 
-        var startTime = Date.now();
-        var totalMs = 400;
+        // These click-triggered checks run immediately; only the delayed attempt is awaited.
         var syncPopupResult = probeWithoutLeavingPage('ppc_scan_sync');
         var newTabResult = probeWithoutLeavingPage('ppc_scan_newtab');
         var burstResult = probeBurstPopups();
         var domFilterResult = testDomOverlayFilter();
         state.tests.delayed = 'running';
 
-        function updateProgress() {
+        s1.className = 'ppc-step-item done';
+        s1.textContent = '✓ 1. OS・ブラウザ情報を検出';
+        s2.className = 'ppc-step-item done';
+        s2.textContent = '✓ 2. クリック直後のポップアップ試験';
+        s3.className = 'ppc-step-item done';
+        s3.textContent = '✓ 3. 追加ポップアップ試験';
+        s4.className = 'ppc-step-item active';
+        s4.textContent = '4. 時間差ポップアップ試行を待機中...';
+        statusText.textContent = 'クリック直後の試験は完了しました。時間差の試行を確認しています...';
+
+        var startTime = Date.now();
+        var totalMs = 400;
+        clearInterval(scanIntervalId);
+        scanIntervalId = setInterval(function () {
           var elapsed = Math.min(totalMs, Date.now() - startTime);
           var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
           timerBadge.textContent = (elapsed / 1000).toFixed(1) + 's / 0.4s (' + pct + '%)';
           fill.style.width = pct + '%';
-          if (elapsed < 100) {
-            statusText.textContent = 'ステップ 1/4: OS・ブラウザ情報を確認中...';
-            s1.className = 'ppc-step-item active';
-            s2.className = s3.className = s4.className = 'ppc-step-item';
-          } else if (elapsed < 200) {
-            statusText.textContent = 'ステップ 2/4: テスト用ポップアップを確認中...';
-            s1.className = 'ppc-step-item done';
-            s2.className = 'ppc-step-item active';
-          } else if (elapsed < 300) {
-            statusText.textContent = 'ステップ 3/4: 時間差のポップアップ試行を確認中...';
-            s2.className = 'ppc-step-item done';
-            s3.className = 'ppc-step-item active';
-          } else {
-            statusText.textContent = 'ステップ 4/4: CSSサンプル要素の表示状態を確認中...';
-            s3.className = 'ppc-step-item done';
-            s4.className = 'ppc-step-item active';
-          }
-        }
+        }, 40);
 
-        s1.textContent = '1. OS・ブラウザ情報';
-        s2.textContent = '2. クリック直後のポップアップ試験';
-        s3.textContent = '3. 時間差ポップアップ試験';
-        s4.textContent = '4. CSS広告セレクターのサンプル検査';
-
-        clearInterval(scanIntervalId);
-        scanIntervalId = setInterval(updateProgress, 40);
         setTimeout(function () {
           var delayedResult = probeWithoutLeavingPage('ppc_scan_delayed');
           state.tests.standard = syncPopupResult;
@@ -2141,7 +2129,8 @@
           clearInterval(scanIntervalId);
           timerBadge.textContent = '0.4s / 0.4s (100%)';
           fill.style.width = '100%';
-          s1.className = s2.className = s3.className = s4.className = 'ppc-step-item done';
+          s4.className = 'ppc-step-item done';
+          s4.textContent = '✓ 4. 時間差ポップアップ試行が完了';
           statusText.textContent = '簡易診断が完了しました。各テストの範囲をご確認ください。';
           state.isScanning = false;
           state.scanCompleted = true;
@@ -2150,7 +2139,6 @@
           renderAll();
           showToast('簡易診断が完了しました');
         }, totalMs);
-        updateProgress();
       }
 
       function runSingleProbe(id) {
@@ -2240,7 +2228,7 @@
         } else {
           document.getElementById('ppcHeaderCtaText').textContent = '🛡️ 無料広告ブロック拡張機能';
           document.getElementById('ppcUpgradeBadge').textContent = '推奨ブラウザ拡張機能 // 無料導入対応';
-          document.getElementById('ppcUpgradeTitle').textContent = d.browser + 'に「広告＆ポップアップブロック拡張機能」を追加して完全防御';
+          document.getElementById('ppcUpgradeTitle').textContent = d.browser + 'で広告ブロック拡張機能を利用して迷惑広告を減らす';
           document.getElementById('ppcUpgradeDesc').textContent = '標準のポップアップブロックをすり抜けるDOMオーバーレイ広告・動画前広告・不正リダイレクトを自動遮断し、通信速度とプライバシーを保護します。';
           document.getElementById('ppcUpgradePerks').innerHTML = '<span>✓ ワンクリック拡張機能追加</span><span>✓ 迷惑ポップアップ・DOM広告遮断</span><span>✓ 銀行・必要サイトは個別許可OK</span>';
           document.getElementById('ppcMainCtaText').textContent = d.browser + '用 広告ブロック拡張機能を無料ダウンロード';
