@@ -1576,7 +1576,7 @@
             </div>
           </div>
 
-          <!-- Protection Score Gauge -->
+          <!-- Pop-up Test Result Indicator -->
           <div class="ppcen-gauge-card">
             <div class="ppcen-gauge-wrap">
               <svg class="ppcen-gauge-svg" viewbox="0 0 120 120">
@@ -1660,10 +1660,10 @@
                 <span class="ppcen-pr-tag">PR / RECOMMENDED</span>
               </div>
               <h3 id="ppcenUpgradeTitle" class="ppcen-upgrade-title">
-                Add “Ad &amp; Pop-up Blocker Extension” to Google Chrome for Complete Protection
+                Consider an ad-blocking extension to help reduce unwanted ads
               </h3>
               <p id="ppcenUpgradeDesc" class="ppcen-upgrade-desc">
-                Block floating DOM ad overlays, pre-roll video ads, and unwanted new-tab redirects that bypass built-in browser pop-up settings—while keeping trusted banking &amp; login sites whitelisted.
+                An ad-blocking extension may help reduce some in-page ads and unwanted redirects. Review the provider, features and requested permissions before installing.
               </p>
               <div id="ppcenUpgradePerks" class="ppcen-upgrade-perks">
                 <span>✓ 1-Click Extension Setup</span>
@@ -2281,45 +2281,33 @@
         scanBox.classList.add('show');
         gapReportBox.classList.remove('show', 'is-safe');
 
-        var startTime = Date.now();
-        var totalMs = 400;
+        // Click-triggered checks run immediately; only the delayed attempt is awaited.
         var syncPopupResult = probeWithoutLeavingPage('ppcen_scan_sync');
         var newTabResult = probeWithoutLeavingPage('ppcen_scan_newtab');
         var burstResult = probeBurstProtection();
         var domFilterResult = testDomOverlayFilter();
         state.tests.delayed = 'running';
 
-        function updateProgress() {
+        s1.className = 'ppcen-step-item done';
+        s1.textContent = '✓ 1. OS and browser detected';
+        s2.className = 'ppcen-step-item done';
+        s2.textContent = '✓ 2. Click-triggered pop-up test';
+        s3.className = 'ppcen-step-item done';
+        s3.textContent = '✓ 3. Additional pop-up test';
+        s4.className = 'ppcen-step-item active';
+        s4.textContent = '4. Waiting for delayed pop-up attempt...';
+        statusText.textContent = 'Click-triggered tests are complete. Checking one delayed attempt...';
+
+        var startTime = Date.now();
+        var totalMs = 400;
+        clearInterval(scanIntervalId);
+        scanIntervalId = setInterval(function () {
           var elapsed = Math.min(totalMs, Date.now() - startTime);
           var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
           timerBadge.textContent = (elapsed / 1000).toFixed(1) + 's / 0.4s (' + pct + '%)';
           fill.style.width = pct + '%';
-          if (elapsed < 100) {
-            statusText.textContent = 'Step 1/4: Checking detected OS and browser...';
-            s1.className = 'ppcen-step-item active';
-            s2.className = s3.className = s4.className = 'ppcen-step-item';
-          } else if (elapsed < 200) {
-            statusText.textContent = 'Step 2/4: Testing a user-initiated pop-up...';
-            s1.className = 'ppcen-step-item done';
-            s2.className = 'ppcen-step-item active';
-          } else if (elapsed < 300) {
-            statusText.textContent = 'Step 3/4: Testing a delayed pop-up attempt...';
-            s2.className = 'ppcen-step-item done';
-            s3.className = 'ppcen-step-item active';
-          } else {
-            statusText.textContent = 'Step 4/4: Checking a sample ad-selector element...';
-            s3.className = 'ppcen-step-item done';
-            s4.className = 'ppcen-step-item active';
-          }
-        }
+        }, 40);
 
-        s1.textContent = '1. Detected OS & browser';
-        s2.textContent = '2. User-initiated pop-up test';
-        s3.textContent = '3. Delayed pop-up attempt';
-        s4.textContent = '4. Sample CSS selector check';
-
-        clearInterval(scanIntervalId);
-        scanIntervalId = setInterval(updateProgress, 40);
         setTimeout(function () {
           var delayedResult = probeWithoutLeavingPage('ppcen_scan_delayed');
           state.tests.standard = syncPopupResult;
@@ -2330,7 +2318,8 @@
           clearInterval(scanIntervalId);
           timerBadge.textContent = '0.4s / 0.4s (100%)';
           fill.style.width = '100%';
-          s1.className = s2.className = s3.className = s4.className = 'ppcen-step-item done';
+          s4.className = 'ppcen-step-item done';
+          s4.textContent = '✓ 4. Delayed pop-up attempt complete';
           statusText.textContent = 'Quick diagnostic complete. Review the scope of each test below.';
           state.isScanning = false;
           state.scanCompleted = true;
@@ -2339,7 +2328,6 @@
           renderAll();
           showToast('Quick diagnostic complete');
         }, totalMs);
-        updateProgress();
       }
 
       function runSingleProbe(id) {
@@ -2431,7 +2419,7 @@
         } else {
           document.getElementById('ppcenHeaderCtaText').textContent = '🛡️ Free Ad Blocker Extension';
           document.getElementById('ppcenUpgradeBadge').textContent = 'RECOMMENDED EXTENSION // FREE INSTALL';
-          document.getElementById('ppcenUpgradeTitle').textContent = 'Add "Ad & Pop-up Blocker Extension" to ' + d.browser + ' for Complete Protection';
+          document.getElementById('ppcenUpgradeTitle').textContent = 'Consider an ad-blocking extension for ' + d.browser + ' to help reduce unwanted ads';
           document.getElementById('ppcenUpgradeDesc').textContent = 'Block floating DOM ad overlays, pre-roll video ads, and unwanted new-tab redirects that bypass built-in browser pop-up settings—while keeping trusted banking & login sites whitelisted.';
           document.getElementById('ppcenUpgradePerks').innerHTML = '<span>✓ 1-Click Extension Setup</span><span>✓ Blocks Pop-ups &amp; DOM Overlays</span><span>✓ Whitelist Trusted Sites</span>';
           document.getElementById('ppcenMainCtaText').textContent = 'Download Free ' + d.browser + ' Ad Blocker Extension';
