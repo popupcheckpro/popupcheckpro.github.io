@@ -4,8 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>ポップアップブロック解除方法・確認テスト＆ライブ修復ツール【iPhone・Chrome・Edge対応】| PopUpCheck Pro</title>
-  <meta name="description" content="別タブへ移動せず同じ画面でポップアップブロック設定とDOM広告遮断状態を10秒で無料診断！iPhone（Safari）・Chrome・Android・PC・Edgeの解除方法と手順を分かりやすく解説します。">
+  <meta name="description" content="ブラウザがテスト用ポップアップをブロックするかを同じ画面で確認。Chrome・Edge・Safari・iPhone・Android向けの設定ガイドも掲載しています。">
   <meta name="robots" content="index, follow, max-image-preview:large">
+
+  <!-- Open Graph / Social Meta -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="PopUpCheck Pro">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:url" content="https://popupcheckpro.github.io/">
+  <meta property="og:title" content="ポップアップブロック診断・設定ガイド | PopUpCheck Pro">
+  <meta property="og:description" content="テスト用ポップアップの動作を確認し、Chrome・Edge・Safari・iPhone・Androidの設定方法をチェックできます。">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="ポップアップブロック診断・設定ガイド | PopUpCheck Pro">
+  <meta name="twitter:description" content="テスト用ポップアップの動作を確認し、Chrome・Edge・Safari・iPhone・Androidの設定方法をチェックできます。">
 
   <!-- Canonical & Hreflang -->
   <link rel="canonical" href="https://popupcheckpro.github.io/">
@@ -29,7 +40,7 @@
         "applicationCategory": "BrowserApplication",
         "operatingSystem": "Windows, macOS, Linux, iOS, iPadOS, Android",
         "inLanguage": "ja",
-        "description": "別タブへ移動せず同じ画面でブラウザのポップアップブロック設定とDOM広告ブロック状態を10秒でリアルタイム検出し、iPhone・Safari・Chrome・スマホ・パソコン（PC）・Mac・Edgeの最適な解除方法を提供する無料Webツール。",
+        "description": "別タブへ移動せず同じ画面でブラウザのポップアップブロック設定と広告用CSSクラスを持つサンプル要素の表示状態を限定的に確認し、iPhone・Safari・Chrome・スマホ・パソコン（PC）・Mac・Edgeの最適な解除方法を提供する無料Webツール。",
         "offers": {
           "@type": "Offer",
           "price": "0",
@@ -46,7 +57,7 @@
             "@type": "HowToStep",
             "position": 1,
             "name": "現在のポップアップ設定を診断する",
-            "text": "ページ上部の「今すぐ診断を開始する（10秒）」ボタンを押し、現在のブラウザがポップアップをブロックしているか許可しているかを判定します。"
+            "text": "ページ上部の「今すぐ診断を開始する（短時間）」ボタンを押し、現在のブラウザがポップアップをブロックしているか許可しているかを判定します。"
           },
           {
             "@type": "HowToStep",
@@ -118,7 +129,7 @@
             "name": "この診断ツールは安全ですか？個人情報は送信されますか？",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "はい、完全に安全です。すべての診断テストはお使いのブラウザ内（クライアントサイド）のみで実行され、閲覧履歴や個人情報が外部サーバーへ送信・保存されることは一切ありません。"
+              "text": "ポップアップ診断はブラウザ内で実行され、テスト結果を当サイトへ送信しません。ただし、ページではサイト運用・分析のための外部リソースが読み込まれる場合があります。詳しくはプライバシーポリシーをご確認ください。"
             }
           }
         ]
@@ -1360,7 +1371,7 @@
     </header>
 
     <main id="ppc-top" class="ppc-container ppc-main">
-      <!-- ==================== 1. HERO + 10-SECOND REAL-TIME SYSTEM SCANNER ==================== -->
+      <!-- ==================== 1. HERO + quick REAL-TIME SYSTEM SCANNER ==================== -->
       <section class="ppc-card ppc-hero" aria-labelledby="ppcHeroHeading">
         <div class="ppc-env-bar">
           <div class="ppc-env-left">
@@ -1382,14 +1393,14 @@
               ポップアップブロック解除方法・確認テスト＆ライブ修復ツール
             </h1>
             <p class="ppc-desc">
-              別ページへ移動せず、<strong>この画面のまま約10秒</strong>でお使いのブラウザのポップアップ設定とDOMオーバーレイ広告への防御状態を精密チェックします。
+              別ページへ移動せず、<strong>この画面のまま約短時間</strong>でお使いのブラウザのポップアップ設定とDOMオーバーレイ広告への防御状態を精密チェックします。
             </p>
             <div class="ppc-action-row">
               <button id="ppcInstantCheckBtn" type="button" class="ppc-btn-primary">
                 <svg width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
                   <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
                 </svg>
-                <span id="ppcInstantCheckBtnText">今すぐ診断を開始する（約10秒）</span>
+                <span id="ppcInstantCheckBtnText">今すぐ診断を開始する（約短時間）</span>
               </button>
               <a href="#ppcFixerCard" class="ppc-btn-secondary">
                 <span>解除手順を見る ↓</span>
@@ -1404,22 +1415,22 @@
                 <circle id="ppcGaugeArc" class="ppc-gauge-arc" stroke="#2563eb" stroke-width="10" stroke-linecap="round" fill="transparent" r="48" cx="60" cy="60" stroke-dasharray="301.59" stroke-dashoffset="301.59"></circle>
               </svg>
               <div class="ppc-gauge-center">
-                <span class="ppc-gauge-kicker">SCORE</span>
+                <span class="ppc-gauge-kicker">POP-UP</span>
                 <span id="ppcGaugeScore" class="ppc-gauge-num">—</span>
                 <span id="ppcGaugeLabel" class="ppc-gauge-unit">診断待機中</span>
               </div>
             </div>
             <div id="ppcGaugeCaption" class="ppc-gauge-caption">
-              左のボタンをクリックするとブラウザ内部の防御率を採点します
+              この表示は、今回のテスト用ポップアップの結果です。総合的な防御率ではありません。
             </div>
           </div>
         </div>
 
-        <!-- 10-Second Live System Verification Panel -->
+        <!-- quick Live System Verification Panel -->
         <div id="ppcScanBox" class="ppc-scan-box" role="status" aria-live="polite">
           <div class="ppc-scan-top">
             <span id="ppcScanStatusText">システム診断エンジンを初期化中…</span>
-            <span id="ppcScanTimerBadge" class="ppc-scan-timer-badge">0.0s / 10.0s (0%)</span>
+            <span id="ppcScanTimerBadge" class="ppc-scan-timer-badge">0.0s / 0.4s (0%)</span>
           </div>
           <div class="ppc-progress-track">
             <div id="ppcProgressFill" class="ppc-progress-fill"></div>
@@ -1427,8 +1438,8 @@
           <div class="ppc-scan-steps">
             <div id="ppcStep1" class="ppc-step-item">⏳ 1. OS・ブラウザエンジンの構成確認</div>
             <div id="ppcStep2" class="ppc-step-item">⏳ 2. 別ウィンドウ制御ポリシー検証</div>
-            <div id="ppcStep3" class="ppc-step-item">⏳ 3. 時間差スクリプト・リダイレクト耐性検査</div>
-            <div id="ppcStep4" class="ppc-step-item">⏳ 4. ページ内DOMオーバーレイ広告フィルター実測</div>
+            <div id="ppcStep3" class="ppc-step-item">⏳ 3. 時間差ポップアップ試験</div>
+            <div id="ppcStep4" class="ppc-step-item">⏳ 4. CSS広告セレクターのサンプル検査</div>
           </div>
         </div>
 
@@ -1452,10 +1463,10 @@
             <svg width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
             </svg>
-            <span>【保護確認完了】ポップアップ＆DOM広告ブロックが正常に稼働しています（100点）</span>
+            <span>【テスト結果】今回のテスト用ポップアップはブロックされました</span>
           </div>
           <p style="margin:0;font-size:0.84rem;line-height:1.55;">
-            ブラウザ標準のポップアップ制御と広告ブロックフィルターの両方が有効です。ネット銀行やログイン画面のために特定サイトだけ許可したい場合は、下のSTEP 2手順をご利用ください。
+            今回のテスト用ウィンドウがブロックされたことを示します。すべての広告・リダイレクト・サイト別ポップアップを防げるという意味ではありません。
           </p>
         </div>
 
@@ -1479,7 +1490,7 @@
               </div>
               <h2 id="ppcLayer2Title" class="ppc-layer-title">DOMオーバーレイ広告防御：診断待ち</h2>
               <p id="ppcLayer2Desc" class="ppc-layer-desc">
-                「ポップアップブロックをオンにしているのに広告が出る」原因となるDOM広告・追跡スクリプトの遮断状態を検証します。
+                「ポップアップブロックをオンにしているのに広告が出る」原因となる一般的な広告用CSSクラスを持つサンプル要素の表示状態を確認します。すべての広告やトラッカーの遮断を判定するものではありません。
               </p>
             </div>
           </div>
@@ -2035,30 +2046,33 @@
       }
 
       function testDomOverlayFilter() {
-        var probeEl = document.createElement('div');
-        probeEl.id = 'popcheck-dom-ad-probe';
-        probeEl.className = 'ad-banner adsbox ad-slot pub_300x250 textAd popup-overlay-ad';
-        probeEl.setAttribute('aria-hidden', 'true');
-        probeEl.style.cssText = 'position:fixed;bottom:0;right:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
-        document.body.appendChild(probeEl);
-        var cs = window.getComputedStyle(probeEl);
-        var isCosmeticBlocked = (cs.display === 'none' || cs.visibility === 'hidden' || probeEl.offsetHeight === 0);
-        document.body.removeChild(probeEl);
-        return isCosmeticBlocked ? 'blocked' : 'leak';
+        try {
+          if (!document.body || !window.getComputedStyle) return 'unverified';
+          // This checks only whether common sample ad selectors hide a synthetic test node.
+          // It cannot verify all ad blockers, ads, trackers, overlays, or redirects.
+          var probeEl = document.createElement('div');
+          probeEl.id = 'popcheck-dom-ad-probe';
+          probeEl.className = 'ad-banner adsbox ad-slot pub_300x250 textAd popup-overlay-ad';
+          probeEl.setAttribute('aria-hidden', 'true');
+          probeEl.style.cssText = 'position:fixed;bottom:0;right:0;width:2px;height:2px;opacity:0.01;pointer-events:none;z-index:-1;';
+          document.body.appendChild(probeEl);
+          var cs = window.getComputedStyle(probeEl);
+          var isSampleHidden = (cs.display === 'none' || cs.visibility === 'hidden' || probeEl.offsetHeight === 0);
+          document.body.removeChild(probeEl);
+          return isSampleHidden ? 'blocked' : 'leak';
+        } catch (err) {
+          var staleProbe = document.getElementById('popcheck-dom-ad-probe');
+          if (staleProbe && staleProbe.parentNode) staleProbe.parentNode.removeChild(staleProbe);
+          return 'unverified';
+        }
       }
 
       var scanIntervalId = null;
       function runLiveSystemScan(isReVerify) {
         if (state.isScanning) return;
-        var syncPopupResult = probeWithoutLeavingPage('ppc_scan_sync');
-        var burstResult = probeBurstPopups();
-        var domFilterResult = testDomOverlayFilter();
-        var delayedResult = 'blocked';
-        setTimeout(function () {
-          delayedResult = probeWithoutLeavingPage('ppc_scan_delayed');
-        }, 250);
         state.isScanning = true;
         state.scanCompleted = false;
+
         var btn = document.getElementById('ppcInstantCheckBtn');
         var btnText = document.getElementById('ppcInstantCheckBtnText');
         var scanBox = document.getElementById('ppcScanBox');
@@ -2071,72 +2085,72 @@
         var s2 = document.getElementById('ppcStep2');
         var s3 = document.getElementById('ppcStep3');
         var s4 = document.getElementById('ppcStep4');
+
         btn.disabled = true;
-        btnText.textContent = 'システム診断を実行中（10秒）...';
+        btnText.textContent = '簡易診断を実行中...';
         scanBox.classList.add('show');
         if (gapReportBox) gapReportBox.classList.remove('show');
         if (greenSafeBox) greenSafeBox.classList.remove('show');
-        var totalMs = 10000;
+
         var startTime = Date.now();
-        clearInterval(scanIntervalId);
-        scanIntervalId = setInterval(function () {
+        var totalMs = 400;
+        var syncPopupResult = probeWithoutLeavingPage('ppc_scan_sync');
+        var newTabResult = probeWithoutLeavingPage('ppc_scan_newtab');
+        var burstResult = probeBurstPopups();
+        var domFilterResult = testDomOverlayFilter();
+        state.tests.delayed = 'running';
+
+        function updateProgress() {
           var elapsed = Math.min(totalMs, Date.now() - startTime);
           var pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
-          var secStr = (elapsed / 1000).toFixed(1);
-          timerBadge.textContent = secStr + 's / 10.0s (' + pct + '%)';
+          timerBadge.textContent = (elapsed / 1000).toFixed(1) + 's / 0.4s (' + pct + '%)';
           fill.style.width = pct + '%';
-          var circumference = 301.59;
-          document.getElementById('ppcGaugeScore').textContent = pct + '%';
-          document.getElementById('ppcGaugeLabel').textContent = 'スキャン中';
-          document.getElementById('ppcGaugeArc').style.strokeDashoffset = circumference - (pct / 100) * circumference;
-          if (lt(elapsed, 2200)) {
-            statusText.textContent = 'ステップ 1/4: OS・ブラウザエンジンの構成を解析中...';
+          if (elapsed < 100) {
+            statusText.textContent = 'ステップ 1/4: OS・ブラウザ情報を確認中...';
             s1.className = 'ppc-step-item active';
-            s1.textContent = '🔄 1. ' + state.deviceInfo.os + ' / ' + state.deviceInfo.engine + ' Engine 解析中...';
-            s2.className = 'ppc-step-item';
-            s2.textContent = '⏳ 2. 別ウィンドウ制御ポリシー検証';
-            s3.className = 'ppc-step-item';
-            s3.textContent = '⏳ 3. 時間差スクリプト・リダイレクト耐性検査';
-            s4.className = 'ppc-step-item';
-            s4.textContent = '⏳ 4. ページ内DOMオーバーレイ広告フィルター実測';
-          } else if (lt(elapsed, 4800)) {
-            statusText.textContent = 'ステップ 2/4: 別ウィンドウ制御ポリシー（window.open）を検証中...';
+            s2.className = s3.className = s4.className = 'ppc-step-item';
+          } else if (elapsed < 200) {
+            statusText.textContent = 'ステップ 2/4: テスト用ポップアップを確認中...';
             s1.className = 'ppc-step-item done';
-            s1.textContent = '✅ 1. 検出完了: ' + state.deviceInfo.os + ' / ' + state.deviceInfo.browserFull + ' (' + state.deviceInfo.engine + ')';
             s2.className = 'ppc-step-item active';
-            s2.textContent = '🔄 2. 別ウィンドウ制御ポリシー検証中...';
-          } else if (lt(elapsed, 7400)) {
-            statusText.textContent = 'ステップ 3/4: 時間差リダイレクト・遅延スクリプトの耐性を検査中...';
+          } else if (elapsed < 300) {
+            statusText.textContent = 'ステップ 3/4: 時間差のポップアップ試行を確認中...';
             s2.className = 'ppc-step-item done';
-            s2.textContent = '✅ 2. 別ウィンドウ制御ポリシー検証完了';
             s3.className = 'ppc-step-item active';
-            s3.textContent = '🔄 3. 時間差スクリプト・リダイレクト耐性検査中...';
-          } else if (lt(elapsed, 10000)) {
-            statusText.textContent = 'ステップ 4/4: ページ内DOMオーバーレイ広告フィルターを実測中...';
-            s3.className = 'ppc-step-item done';
-            s3.textContent = '✅ 3. 時間差スクリプト・リダイレクト耐性検査完了';
-            s4.className = 'ppc-step-item active';
-            s4.textContent = '🔄 4. ページ内DOMオーバーレイ広告フィルター実測中...';
           } else {
-            clearInterval(scanIntervalId);
-            s4.className = 'ppc-step-item done';
-            s4.textContent = '✅ 4. ページ内DOMオーバーレイ広告フィルター実測完了';
-            statusText.textContent = '✅ 10秒間のシステム診断が完了しました — 以下の診断結果をご確認ください';
-            state.tests.standard = syncPopupResult;
-            state.tests.newtab = syncPopupResult;
-            state.tests.delayed = delayedResult;
-            state.tests.burst = burstResult;
-            state.tests.overlay = domFilterResult;
-            state.isScanning = false;
-            state.scanCompleted = true;
-            btn.disabled = false;
-            if (isReVerify) {
-              state.verifiedFix = true;
-            }
-            renderAll();
-            showToast('10秒間のシステム診断が完了しました');
+            statusText.textContent = 'ステップ 4/4: CSSサンプル要素の表示状態を確認中...';
+            s3.className = 'ppc-step-item done';
+            s4.className = 'ppc-step-item active';
           }
-        }, 100);
+        }
+
+        s1.textContent = '1. OS・ブラウザ情報';
+        s2.textContent = '2. クリック直後のポップアップ試験';
+        s3.textContent = '3. 時間差ポップアップ試験';
+        s4.textContent = '4. CSS広告セレクターのサンプル検査';
+
+        clearInterval(scanIntervalId);
+        scanIntervalId = setInterval(updateProgress, 40);
+        setTimeout(function () {
+          var delayedResult = probeWithoutLeavingPage('ppc_scan_delayed');
+          state.tests.standard = syncPopupResult;
+          state.tests.newtab = newTabResult;
+          state.tests.delayed = delayedResult;
+          state.tests.burst = burstResult;
+          state.tests.overlay = domFilterResult;
+          clearInterval(scanIntervalId);
+          timerBadge.textContent = '0.4s / 0.4s (100%)';
+          fill.style.width = '100%';
+          s1.className = s2.className = s3.className = s4.className = 'ppc-step-item done';
+          statusText.textContent = '簡易診断が完了しました。各テストの範囲をご確認ください。';
+          state.isScanning = false;
+          state.scanCompleted = true;
+          btn.disabled = false;
+          if (isReVerify) state.verifiedFix = true;
+          renderAll();
+          showToast('簡易診断が完了しました');
+        }, totalMs);
+        updateProgress();
       }
 
       function runSingleProbe(id) {
@@ -2164,7 +2178,7 @@
 
       function runAllProbes() {
         state.tests.standard = probeWithoutLeavingPage('ppc_all_std');
-        state.tests.newtab = state.tests.standard;
+        state.tests.newtab = probeWithoutLeavingPage('ppc_all_newtab');
         state.tests.burst = probeBurstPopups();
         state.tests.overlay = testDomOverlayFilter();
         state.tests.delayed = 'running';
@@ -2250,61 +2264,60 @@
         var greenSafeBox = document.getElementById('ppcGreenSafeBox');
         var upgradeBanner = document.getElementById('ppcUpgradeBanner');
 
-        if (and(!state.scanCompleted, state.tests.standard === 'untested')) {
-          btnText.textContent = '今すぐ診断を開始する（約10秒）';
+        if (!state.scanCompleted || state.tests.standard === 'untested') {
+          btnText.textContent = '簡易ポップアップ診断を開始';
           l1Box.className = 'ppc-layer-box';
           l1Pill.textContent = '診断待ち';
           l1Title.textContent = '標準ポップアップブロック：未診断';
-          l1Desc.textContent = '「今すぐ診断を開始する」を押すと、銀行やログイン画面が開かないブロック状態（ON）か、許可状態（OFF）かを判定します。';
+          l1Desc.textContent = 'ボタンを押すと、この操作で開くテスト用ウィンドウがブロックされるかを確認します。実際のサイトでの動作はサイトごとに異なる場合があります。';
           l2Box.className = 'ppc-layer-box';
-          l2Pill.textContent = '診断待ち';
-          l2Title.textContent = 'DOMオーバーレイ広告防御：未診断';
-          l2Desc.textContent = '「ポップアップブロックをオンにしているのに広告が出る」原因となるDOM広告・追跡スクリプトの遮断状態を検証します。';
+          l2Pill.textContent = '限定サンプル検査';
+          l2Title.textContent = '広告セレクターのサンプル検査';
+          l2Desc.textContent = '一般的な広告用CSSクラスを持つテスト要素を確認します。この簡易検査では、すべての広告・トラッカー・オーバーレイが遮断されるかは判定できません。';
           if (gapReportBox) gapReportBox.classList.remove('show');
           if (greenSafeBox) greenSafeBox.classList.remove('show');
           upgradeBanner.classList.remove('post-scan-focus');
           return;
         }
 
-        btnText.textContent = 'もう一度診断する（約10秒）';
+        btnText.textContent = 'ポップアップ診断を再実行';
         if (state.tests.standard === 'blocked') {
           l1Box.className = 'ppc-layer-box layer-safe';
-          l1Pill.textContent = 'ブロック有効 (ON)';
-          l1Title.textContent = '標準ポップアップブロック：有効（遮断中）';
-          l1Desc.textContent = '別ウィンドウの起動はブロックされています。ネット銀行やログイン画面を開きたい場合は下のチェックリストで解除してください。';
+          l1Pill.textContent = 'テストをブロック';
+          l1Title.textContent = '今回のテスト用ポップアップはブロックされました';
+          l1Desc.textContent = 'このクリック操作から開こうとした別ウィンドウはブロックされました。サイトごとの例外設定や他のポップアップ動作までは保証しません。';
         } else {
           l1Box.className = 'ppc-layer-box layer-warn';
-          l1Pill.textContent = '許可状態 (OFF)';
-          l1Title.textContent = '標準ポップアップブロック：解除中（許可）';
-          l1Desc.textContent = '別ウィンドウの起動が許可されています。必要なサイトは開けますが、広告ウィンドウも開く可能性があるためご注意ください。';
+          l1Pill.textContent = 'テストを許可';
+          l1Title.textContent = '今回のテスト用ポップアップは許可されました';
+          l1Desc.textContent = 'このテストでは別ウィンドウが開きました。不要なポップアップを避けるにはブラウザ設定を確認してください。';
         }
 
         if (state.tests.overlay === 'blocked') {
           l2Box.className = 'ppc-layer-box layer-safe';
-          l2Pill.textContent = '広告ブロッカー稼働中';
-          l2Title.textContent = 'DOMオーバーレイ広告防御：保護済み';
-          l2Desc.textContent = '広告ブロック拡張機能またはコンテンツブロッカーが有効で、ページ内のDOM広告要素を正常に遮断しています。';
+          l2Pill.textContent = 'サンプル要素を非表示';
+          l2Title.textContent = 'CSSサンプル検査：テスト要素は非表示';
+          l2Desc.textContent = 'このページで使ったサンプル広告クラスの要素は非表示になりました。これは特定のサンプルに対する結果で、広告ブロッカー全体の動作を証明するものではありません。';
+        } else if (state.tests.overlay === 'leak') {
+          l2Box.className = 'ppc-layer-box layer-warn';
+          l2Pill.textContent = 'サンプル要素を表示';
+          l2Title.textContent = 'CSSサンプル検査：テスト要素が表示';
+          l2Desc.textContent = 'このサンプル要素は非表示になりませんでした。別のフィルターが使われている可能性もあり、この結果だけで広告ブロッカーの有無は判断できません。';
         } else {
-          l2Box.className = 'ppc-layer-box layer-danger';
-          l2Pill.textContent = 'フィルター未検出';
-          l2Title.textContent = 'DOMオーバーレイ広告防御：未保護';
-          l2Desc.textContent = 'ブラウザ標準機能だけでは、ページ内に重なるDOM広告や悪質な時間差リダイレクトを遮断できません。';
+          l2Box.className = 'ppc-layer-box';
+          l2Pill.textContent = '判定できません';
+          l2Title.textContent = 'CSSサンプル検査：結果を取得できません';
+          l2Desc.textContent = 'ページの状態によりサンプル検査を完了できませんでした。';
         }
 
         var issues = [];
-        if (state.tests.overlay !== 'blocked') {
-          issues.push('ページ内DOMオーバーレイ広告・時間差リダイレクトに対する防御フィルターが未導入です（「ポップアップブロックしても広告が出てくる」主な原因）。');
-        }
         if (state.tests.standard === 'allowed') {
-          issues.push('ブラウザ標準のポップアップブロックが「許可（OFF）」になっているため、外部サイトから別ウィンドウが開く設定になっています。');
+          issues.push('今回のクリック操作ではテスト用ポップアップが許可されました。必要に応じてブラウザのポップアップ設定を確認してください。');
         }
-
         if (gt(issues.length, 0)) {
           if (gapReportBox) gapReportBox.classList.add('show');
           if (greenSafeBox) greenSafeBox.classList.remove('show');
-          if (gapReportList) {
-            gapReportList.innerHTML = issues.map(function (msg) { return '<li>' + msg + '</li>'; }).join('');
-          }
+          if (gapReportList) gapReportList.innerHTML = issues.map(function (msg) { return '<li>' + msg + '</li>'; }).join('');
           upgradeBanner.classList.add('post-scan-focus');
         } else {
           if (gapReportBox) gapReportBox.classList.remove('show');
@@ -2312,31 +2325,23 @@
           upgradeBanner.classList.remove('post-scan-focus');
         }
 
-        var score = 20;
-        if (state.tests.standard === 'blocked') score += 40;
-        else if (state.tests.standard === 'allowed') score += 15;
-        if (state.tests.overlay === 'blocked') score += 40;
-
+        var isPopupBlocked = state.tests.standard === 'blocked';
         var circumference = 301.59;
         var arc = document.getElementById('ppcGaugeArc');
         var numEl = document.getElementById('ppcGaugeScore');
         var labelEl = document.getElementById('ppcGaugeLabel');
         var capEl = document.getElementById('ppcGaugeCaption');
-        arc.style.strokeDashoffset = circumference - (score / 100) * circumference;
-        numEl.textContent = score + '点';
-        if (gte(score, 80)) {
-          arc.style.stroke = '#059669';
-          labelEl.textContent = '高度保護';
-          capEl.textContent = '標準ブロック＋DOM広告防御がともに有効です';
-        } else if (gte(score, 50)) {
-          arc.style.stroke = '#e11d48';
-          labelEl.textContent = '一部未保護';
-          capEl.textContent = 'DOMオーバーレイ広告がすり抜ける状態です';
-        } else {
-          arc.style.stroke = '#d97706';
-          labelEl.textContent = '要注意';
-          capEl.textContent = 'ポップアップ・DOM広告ともに通過する状態です';
-        }
+        arc.style.strokeDashoffset = isPopupBlocked ? 0 : circumference;
+        arc.style.stroke = isPopupBlocked ? '#059669' : '#d97706';
+        numEl.textContent = isPopupBlocked ? 'ON' : 'OFF';
+        labelEl.textContent = 'ポップアップ';
+        capEl.textContent = isPopupBlocked
+          ? '今回のテスト用ウィンドウはブロックされました。総合的なセキュリティ評価ではありません。'
+          : '今回のテスト用ウィンドウは許可されました。サイトごとの動作は異なる場合があります。';
+
+      }
+
+      function renderFixer
       }
 
       function renderFixer() {
