@@ -1,1 +1,36 @@
-# popupcheckpro.github.io
+# PopUpCheck Pro
+
+**A free, browser-based pop-up blocker tester and troubleshooting guide.**
+
+Live website: https://popupcheckpro.github.io/
+
+PopUpCheck Pro helps visitors understand browser pop-up behavior and find the relevant settings for Chrome, Microsoft Edge, Firefox, Safari, iPhone/iPad, Android, and macOS.
+
+## What the site provides
+
+- A browser-side pop-up behavior diagnostic.
+- Browser- and device-specific instructions for allowing or blocking pop-ups.
+- A practical guide to common pop-up and redirect problems.
+- Japanese and US English editions.
+
+## Use the tool
+
+- **Japanese:** https://popupcheckpro.github.io/
+- **English (US):** https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/
+
+## Privacy
+
+The diagnostic is designed to run in the visitor's browser. Review the site's [Privacy Policy](https://popupcheckpro.github.io/privacy-policy/) for the current privacy details.
+
+## Important limitations
+
+Browser security rules differ across browsers and devices. A website cannot reliably inspect every extension's filter lists or guarantee that all ads, redirects, or overlays are blocked. Diagnostic results should be treated as observations of the tests available in the current browser, not as a security certification.
+
+## Site information
+
+- [About PopUpCheck Pro](https://popupcheckpro.github.io/about-us/)
+- [Contact](https://popupcheckpro.github.io/contact-us/)
+- [Editorial and testing policy](https://popupcheckpro.github.io/editorial-policy/)
+- [Terms of Service](https://popupcheckpro.github.io/terms-of-service/)
+
+Browser names and trademarks belong to their respective owners. PopUpCheck Pro is an independent project and is not affiliated with or endorsed by Google, Apple, Microsoft, or Mozilla.
