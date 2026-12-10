@@ -35,8 +35,8 @@ This project does not inspect extension filter lists, test third-party ad networ
 
 - [PopUpCheck Pro — Japanese homepage](https://popupcheckpro.github.io/)
 - [PopUpCheck Pro — English (US)](https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/)
-- [Japanese test lab](../ja/browser-popup-test-lab/README.md)
-- [Japanese manual test cases](../ja/browser-popup-test-lab/test-cases.md)
+- [Japanese test lab](../../ja/browser-popup-test-lab/README.md)
+- [Japanese manual test cases](../../ja/browser-popup-test-lab/test-cases.md)
 
 ## License
 
