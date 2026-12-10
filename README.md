@@ -35,6 +35,18 @@ This repository includes developer-focused documentation and small manual test e
 - [How to Manually Test Browser Pop-up Blocking](docs/en/browser-popup-test-lab/test-cases.md)
 - [Manual HTML test example](docs/en/browser-popup-test-lab/examples/popup-behavior-test.html)
 
+## Browser extension
+
+The repository includes a cross-browser PopUpCheck Pro extension project with Manifest V3 builds for Chrome, Microsoft Edge, Opera, and Firefox. The extension performs local browser diagnostics and offers a user-initiated read-only pop-up setting check on supported Chromium browsers.
+
+- [Extension source and build instructions](extension/README.md)
+- [Store listing copy (English and Japanese)](extension/STORE_LISTINGS.md)
+- [Manual QA test plan](extension/TEST_PLAN.md)
+- [Store publishing checklist](extension/PUBLISHING.md)
+- [Extension privacy policy](https://popupcheckpro.github.io/extension/privacy-policy.html)
+
+The browser packages are prepared as release candidates. Real stable-browser QA, truthful store screenshots, and marketplace submissions still need to be completed before public release.
+
 ## Privacy
 
 The diagnostic is designed to run in the visitor's browser. Review the site's [Privacy Policy](https://popupcheckpro.github.io/privacy-policy/) for current privacy details.
