@@ -2,21 +2,15 @@ export function normalizeWebsiteUrl(input) {
   if (typeof input !== "string" || !input.trim()) {
     throw new TypeError("Enter a website URL.");
   }
-
   let url;
-  try {
-    url = new URL(input.trim());
-  } catch {
-    throw new TypeError("Enter a valid URL, including https:// or http://.");
-  }
-
+  try { url = new URL(input.trim()); }
+  catch { throw new TypeError("Enter a valid URL, including https:// or http://."); }
   if (url.protocol !== "https:" && url.protocol !== "http:") {
     throw new TypeError("Only http:// and https:// websites can be checked.");
   }
   if (!url.hostname || url.username || url.password) {
     throw new TypeError("Enter a website address without login details.");
   }
-
   return url.origin;
 }
 
@@ -44,4 +38,11 @@ export function describePopupSetting(setting, language = "en") {
     }
   };
   return (labels[language] || labels.en)[setting] || (labels[language] || labels.en).unknown;
+}
+
+export function canRequestContentSettings(manifest, permissionsApi) {
+  return Boolean(
+    manifest?.optional_permissions?.includes("contentSettings") &&
+    typeof permissionsApi?.request === "function"
+  );
 }
