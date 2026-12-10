@@ -1,33 +1,43 @@
 # PopUpCheck Pro
 
-**A free, browser-based pop-up blocker tester and troubleshooting guide.**
+**A free, browser-based pop-up behavior tester and troubleshooting guide.**
 
-Live website: https://popupcheckpro.github.io/
+Primary website (Japanese): https://popupcheckpro.github.io/  
+Secondary website (English, US): https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/
 
-PopUpCheck Pro helps visitors understand browser pop-up behavior and find the relevant settings for Chrome, Microsoft Edge, Firefox, Safari, iPhone/iPad, Android, and macOS.
+PopUpCheck Pro helps visitors understand browser pop-up behavior and find relevant settings for Chrome, Microsoft Edge, Firefox, Safari, iPhone/iPad, Android, and macOS.
 
-## What the site provides
+## Website editions
 
-- A browser-side pop-up behavior diagnostic.
+- **Japanese — primary:** [ポップアップブロックの動作を確認する](https://popupcheckpro.github.io/)
+- **English (US) — secondary:** [Pop-up Blocker Tester](https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/)
+
+## What the website provides
+
+- Browser-side pop-up behavior diagnostics.
 - Browser- and device-specific instructions for allowing or blocking pop-ups.
-- A practical guide to common pop-up and redirect problems.
+- Guidance for common pop-up and redirect problems.
 - Japanese and US English editions.
 
-## 日本語版（メイン）
+## Browser testing documentation
 
-日本語のホームページでは、ブラウザのポップアップ動作の確認と、ポップアップ設定に関する案内を提供しています。
+This repository includes developer-focused documentation and small manual test examples. These tests demonstrate limited browser API behavior; they are not a security certification or a complete ad-blocking test.
 
-- **日本語ホームページ:** [ポップアップブロックの動作を確認する](https://popupcheckpro.github.io/)
-- **English (US):** [Pop-up Blocker Tester](https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/)
+### Japanese (primary documentation)
 
-## Use the tool
+- [ブラウザのポップアップ動作テストラボ](docs/ja/browser-popup-test-lab/README.md)
+- [ポップアップブロックのテストケースと実施手順](docs/ja/browser-popup-test-lab/test-cases.md)
+- [手動テスト用 HTML サンプル](docs/ja/browser-popup-test-lab/examples/popup-behavior-test.html)
 
-- **Japanese:** https://popupcheckpro.github.io/
-- **English (US):** https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/
+### English (US)
+
+- [Browser Pop-up Behavior Test Lab](docs/en/browser-popup-test-lab/README.md)
+- [How to Manually Test Browser Pop-up Blocking](docs/en/browser-popup-test-lab/test-cases.md)
+- [Manual HTML test example](docs/en/browser-popup-test-lab/examples/popup-behavior-test.html)
 
 ## Privacy
 
-The diagnostic is designed to run in the visitor's browser. Review the site's [Privacy Policy](https://popupcheckpro.github.io/privacy-policy/) for the current privacy details.
+The diagnostic is designed to run in the visitor's browser. Review the site's [Privacy Policy](https://popupcheckpro.github.io/privacy-policy/) for current privacy details.
 
 ## Important limitations
 
@@ -41,12 +51,3 @@ Browser security rules differ across browsers and devices. A website cannot reli
 - [Terms of Service](https://popupcheckpro.github.io/terms-of-service/)
 
 Browser names and trademarks belong to their respective owners. PopUpCheck Pro is an independent project and is not affiliated with or endorsed by Google, Apple, Microsoft, or Mozilla.
-
-## Japanese browser testing documentation
-
-This repository also includes a Japanese-language, developer-focused guide with reproducible manual test cases for browser pop-up behavior:
-
-- [ブラウザのポップアップ動作テストラボ](docs/ja/browser-popup-test-lab/README.md)
-- [ポップアップブロックのテストケースと実施手順](docs/ja/browser-popup-test-lab/test-cases.md)
-
-The Japanese homepage remains the primary user-facing edition: https://popupcheckpro.github.io/
