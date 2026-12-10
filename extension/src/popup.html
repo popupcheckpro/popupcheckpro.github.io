@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>PopUpCheck Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-lockup">
+        <img src="icons/icon-48.png" alt="" width="38" height="38">
+        <div>
+          <p class="eyebrow">BROWSER DIAGNOSTICS</p>
+          <h1>PopUpCheck Pro</h1>
+        </div>
+      </div>
+      <label class="language-control" for="languageSelect">
+        <span class="sr-only" data-i18n="languageLabel">Language</span>
+        <select id="languageSelect" aria-label="Language">
+          <option value="en">EN</option>
+          <option value="ja">日本語</option>
+        </select>
+      </label>
+    </header>
+
+    <section class="intro" aria-labelledby="introTitle">
+      <div class="section-kicker" data-i18n="localOnly">PRIVATE BY DESIGN</div>
+      <h2 id="introTitle" data-i18n="headline">Check your browser's pop-up controls.</h2>
+      <p data-i18n="introText">Run local diagnostics, then inspect the browser pop-up setting for one website when you choose.</p>
+    </section>
+
+    <section class="panel diagnostics-panel" aria-labelledby="diagnosticsTitle">
+      <div class="panel-heading">
+        <div>
+          <h3 id="diagnosticsTitle" data-i18n="diagnosticsTitle">Local browser check</h3>
+          <p class="muted" data-i18n="diagnosticsSubtitle">Checks extension APIs only. No website is opened.</p>
+        </div>
+        <span class="status-dot" id="scanDot" aria-hidden="true"></span>
+      </div>
+      <button class="primary-button" id="scanButton" type="button" data-i18n="scanButton">Run local check</button>
+      <p class="live-message" id="scanMessage" role="status" aria-live="polite" data-i18n="scanReady">Ready to check this browser.</p>
+      <div class="result-list" id="diagnosticResults" aria-live="polite">
+        <div class="empty-state" data-i18n="scanEmpty">Results will appear here after the check.</div>
+      </div>
+      <p class="fine-print" data-i18n="scanLimit">The scan reports API capability, not whether every website pop-up will appear.</p>
+    </section>
+
+    <section class="panel website-panel" aria-labelledby="websiteTitle">
+      <div class="panel-heading">
+        <div>
+          <h3 id="websiteTitle" data-i18n="websiteTitle">Check one website</h3>
+          <p class="muted" data-i18n="websiteSubtitle">Read the browser's pop-up content setting for the site you enter.</p>
+        </div>
+        <span class="pill" data-i18n="optional">OPTIONAL</span>
+      </div>
+      <form id="websiteForm" novalidate>
+        <label for="websiteInput" data-i18n="websiteLabel">Website URL</label>
+        <input id="websiteInput" name="website" type="url" inputmode="url" autocomplete="url" spellcheck="false" placeholder="https://example.com" value="https://example.com">
+        <p class="permission-note" data-i18n="permissionNote">On supported browsers, the next step asks for the optional permission to read pop-up settings. This extension never changes them.</p>
+        <button class="secondary-button" id="websiteCheckButton" type="submit" data-i18n="websiteCheckButton">Check pop-up setting</button>
+      </form>
+      <div class="site-result" id="siteResult" role="status" aria-live="polite" hidden></div>
+      <button class="text-button" id="settingsButton" type="button" data-i18n="settingsButton">Open browser pop-up settings</button>
+    </section>
+
+    <footer class="footer">
+      <p data-i18n="privacyLine">No analytics, tracking, or background data uploads.</p>
+      <nav aria-label="Helpful links">
+        <a href="https://popupcheckpro.github.io/" target="_blank" rel="noreferrer" data-i18n="guideLink">Browser help guide</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://popupcheckpro.github.io/extension/privacy-policy.html" target="_blank" rel="noreferrer" data-i18n="privacyLink">Privacy</a>
+      </nav>
+      <p class="version" id="versionLabel">Version 1.0.0</p>
+    </footer>
+  </main>
+  <script type="module" src="popup.js"></script>
+</body>
+</html>
