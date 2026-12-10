@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { normalizeWebsiteUrl, detectBrowserFamily, describePopupSetting } from '../src/core.js';
+import { normalizeWebsiteUrl, detectBrowserFamily, describePopupSetting, canRequestContentSettings } from '../src/core.js';
 
 test('normalizes a full URL to its origin', () => {
   assert.equal(normalizeWebsiteUrl('https://Example.com/path?q=1#top'), 'https://example.com');
@@ -28,4 +28,11 @@ test('maps known popup setting values to transparent explanations', () => {
   assert.match(describePopupSetting('ask'), /ask/);
   assert.match(describePopupSetting('unexpected'), /unrecognized/);
   assert.match(describePopupSetting('block', 'ja'), /ブロック/);
+});
+
+test('only offers optional site-setting checks when permission is declared and requestable', () => {
+  assert.equal(canRequestContentSettings({ optional_permissions: ['contentSettings'] }, { request() {} }), true);
+  assert.equal(canRequestContentSettings({ permissions: ['contentSettings'] }, { request() {} }), false);
+  assert.equal(canRequestContentSettings({ optional_permissions: [] }, { request() {} }), false);
+  assert.equal(canRequestContentSettings({ optional_permissions: ['contentSettings'] }, {}), false);
 });
