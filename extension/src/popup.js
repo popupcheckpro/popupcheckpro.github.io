@@ -235,12 +235,9 @@ async function checkWebsite(event) {
   button.disabled = true;
   button.textContent = t("checking");
   try {
-    // This permission prompt is triggered only by the user's explicit form submission.
-    let granted = false;
-    if (api?.permissions?.contains) {
-      granted = await callbackApiCall(api.permissions.contains, api.permissions, [{ permissions: ["contentSettings"] }]);
-    }
-    if (!granted) granted = await requestContentSettingsPermission();
+    // Call permissions.request immediately in the submit gesture, before any await.
+    // Requesting an already-granted optional permission resolves true without another prompt.
+    const granted = await requestContentSettingsPermission();
     if (!granted) {
       showSiteResult(t("limited"), t("permissionDenied"), "", "error");
       return;
