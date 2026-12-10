@@ -41,3 +41,12 @@ Browser security rules differ across browsers and devices. A website cannot reli
 - [Terms of Service](https://popupcheckpro.github.io/terms-of-service/)
 
 Browser names and trademarks belong to their respective owners. PopUpCheck Pro is an independent project and is not affiliated with or endorsed by Google, Apple, Microsoft, or Mozilla.
+
+## Japanese browser testing documentation
+
+This repository also includes a Japanese-language, developer-focused guide with reproducible manual test cases for browser pop-up behavior:
+
+- [ブラウザのポップアップ動作テストラボ](docs/ja/browser-popup-test-lab/README.md)
+- [ポップアップブロックのテストケースと実施手順](docs/ja/browser-popup-test-lab/test-cases.md)
+
+The Japanese homepage remains the primary user-facing edition: https://popupcheckpro.github.io/
