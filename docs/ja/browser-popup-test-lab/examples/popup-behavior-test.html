@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ポップアップ動作の手動テスト</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1rem; line-height: 1.65; color: #18212f; }
+    button { padding: .75rem 1rem; margin: .35rem .35rem .35rem 0; border: 0; border-radius: .5rem; background: #164e9b; color: white; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+    #log { padding: 1rem; background: #f3f6fa; border-radius: .5rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>ポップアップ動作の手動テスト</h1>
+  <p>このページは、ユーザー操作に直接結び付いたポップアップと、遅延実行されたポップアップの挙動を比較するためのサンプルです。</p>
+  <p><strong>注意:</strong> 新しいウィンドウが開くかどうかは、ブラウザの設定や環境によって異なります。</p>
+
+  <button id="direct">クリックしてポップアップを試す</button>
+  <button id="delayed">少し待ってから試す</button>
+  <button id="clear">ログを消去</button>
+
+  <h2>テストログ</h2>
+  <pre id="log" aria-live="polite">テストを開始してください。</pre>
+
+  <script>
+    const log = document.getElementById('log');
+
+    function record(message) {
+      const time = new Date().toLocaleTimeString();
+      log.textContent = (log.textContent === 'テストを開始してください。' ? '' : log.textContent + '\n') + '[' + time + '] ' + message;
+    }
+
+    document.getElementById('direct').addEventListener('click', () => {
+      const popup = window.open('about:blank', '_blank', 'width=480,height=360');
+      if (popup) {
+        record('直接クリック: window.open() が Window オブジェクトを返しました。');
+        try {
+          popup.document.title = 'Popup test window';
+          popup.document.body.innerHTML = '<p style="font-family: sans-serif">ポップアップテスト用ウィンドウです。このタブは手動で閉じてください。</p>';
+        } catch (_) {
+          record('新しいウィンドウにはアクセスできませんでした（ブラウザ制限の可能性があります）。');
+        }
+      } else {
+        record('直接クリック: window.open() が null を返しました。ブロックされた可能性があります。');
+      }
+    });
+
+    document.getElementById('delayed').addEventListener('click', () => {
+      record('遅延テストを開始しました。1 秒後に window.open() を呼び出します。');
+      window.setTimeout(() => {
+        const popup = window.open('about:blank', '_blank', 'width=480,height=360');
+        record(popup
+          ? '遅延実行: Window オブジェクトが返されました。'
+          : '遅延実行: null が返されました。ブロックされた可能性があります。');
+        if (popup) {
+          try {
+            popup.document.title = 'Delayed popup test';
+            popup.document.body.innerHTML = '<p style="font-family: sans-serif">遅延ポップアップのテストウィンドウです。</p>';
+          } catch (_) {}
+        }
+      }, 1000);
+    });
+
+    document.getElementById('clear').addEventListener('click', () => {
+      log.textContent = '';
+    });
+  </script>
+</body>
+</html>
