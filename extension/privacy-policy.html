@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index,follow">
+  <title>PopUpCheck Pro Extension Privacy Policy</title>
+  <meta name="description" content="Privacy policy for the PopUpCheck Pro browser extension.">
+  <style>
+    :root{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#18243a;background:#f5f7fb;line-height:1.65}body{margin:0;padding:32px 16px}.wrap{max-width:780px;margin:0 auto;padding:30px;background:#fff;border:1px solid #e1e7f0;border-radius:16px}h1{line-height:1.2}h2{margin-top:28px;font-size:1.15rem}p,li{color:#43516a}a{color:#2457d6}small{color:#6b778a}</style>
+</head>
+<body>
+<main class="wrap">
+  <h1>PopUpCheck Pro Extension Privacy Policy</h1>
+  <p><strong>Effective date:</strong> December 10, 2026</p>
+  <p>This policy explains how the PopUpCheck Pro browser extension handles information. The extension is designed to perform its diagnostics locally in the browser.</p>
+
+  <h2>Information collected</h2>
+  <p>The extension does not collect, sell, or transmit personal information, browsing history, website content, search terms, account credentials, or analytics events. It does not use advertising trackers, third-party analytics, cookies, background network calls, or remote executable code. The help and privacy links open only when the user clicks them.</p>
+
+  <h2>Local processing</h2>
+  <p>The local diagnostic checks query extension APIs for information such as the extension manifest, browser platform, local extension resource URL, and availability of the browser pop-up settings API. These checks are performed in the extension context and are not sent to PopUpCheck Pro servers.</p>
+
+  <h2>Optional pop-up settings permission</h2>
+  <p>In supported Chromium-based browsers, a user may enter a website address and explicitly select the website-check button. The extension then requests the optional <code>contentSettings</code> API permission. If the user grants it, the extension reads the browser's stored pop-up setting for the entered origin using the read method. The extension does not change, clear, or create browser content settings. If permission is denied, no setting is read.</p>
+  <p>The entered origin is passed to the browser's local extension API. It is not transmitted to PopUpCheck Pro or another server. The extension makes no background network requests; the only external navigation is through help or privacy links that the user chooses to open. The Firefox build does not request this Chromium-only permission and does not perform the site-specific setting lookup.</p>
+
+  <h2>Storage and retention</h2>
+  <p>The extension does not maintain a remote account or remote database. It does not persist website addresses or diagnostic results. Any transient information remains in the open extension interface and is discarded when that interface is closed.</p>
+
+  <h2>Third parties</h2>
+  <p>The extension does not share information with third parties because it does not collect or transmit user data. The optional browser permission is managed by the browser itself.</p>
+
+  <h2>Children</h2>
+  <p>The extension is a general-purpose browser utility and is not designed to collect information from children.</p>
+
+  <h2>Changes to this policy</h2>
+  <p>If the extension's data practices change, this policy and the marketplace disclosures will be updated before the changed behavior is released.</p>
+
+  <h2>Contact</h2>
+  <p>For privacy questions, use the contact page linked from the <a href="https://popupcheckpro.github.io/">PopUpCheck Pro website</a>.</p>
+  <p><small>PopUpCheck Pro is an independent project and is not affiliated with Google, Microsoft, Mozilla, or Opera.</small></p>
+</main>
+</body>
+</html>
