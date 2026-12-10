@@ -13,6 +13,13 @@ PopUpCheck Pro helps visitors understand browser pop-up behavior and find the re
 - A practical guide to common pop-up and redirect problems.
 - Japanese and US English editions.
 
+## 日本語版（メイン）
+
+日本語のホームページでは、ブラウザのポップアップ動作の確認と、ポップアップ設定に関する案内を提供しています。
+
+- **日本語ホームページ:** [ポップアップブロックの動作を確認する](https://popupcheckpro.github.io/)
+- **English (US):** [Pop-up Blocker Tester](https://popupcheckpro.github.io/pop-up-blocker-tester-live-browser-fixer/)
+
 ## Use the tool
 
 - **Japanese:** https://popupcheckpro.github.io/
