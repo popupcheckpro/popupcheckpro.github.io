@@ -23,14 +23,14 @@
 
 | 項目 | 記録例 |
 |---|---|
-| Browser | Chrome / Firefox / Safari / Edge |
-| Browser version | 実際に使用したバージョン |
-| Operating system | Windows / macOS / Linux / Android / iOS |
-| Pop-up setting | Allow / Block / Default |
-| Extensions | 有効・無効にした拡張機能 |
-| Test case | Direct click / Delayed action |
-| Observation | Opened / Blocked / Browser-specific message |
-| Test date | YYYY-MM-DD |
+| ブラウザ | Chrome / Firefox / Safari / Edge |
+| ブラウザのバージョン | 実際に使用したバージョン |
+| OS | Windows / macOS / Linux / Android / iOS |
+| ポップアップ設定 | 許可 / ブロック / 既定 |
+| 拡張機能 | 有効・無効にした拡張機能 |
+| テストケース | 直接クリック / 遅延実行 |
+| 観察結果 | 開いた / ブロックされた / ブラウザの通知 |
+| テスト日 | YYYY-MM-DD |
 
 ## 技術的な背景
 
