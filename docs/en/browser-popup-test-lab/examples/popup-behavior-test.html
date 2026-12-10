@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Manual Browser Pop-up Behavior Test</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 760px; margin: 3rem auto; padding: 0 1rem; line-height: 1.65; color: #18212f; }
+    button { padding: .75rem 1rem; margin: .35rem .35rem .35rem 0; border: 0; border-radius: .5rem; background: #164e9b; color: white; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #f4b400; outline-offset: 3px; }
+    #log { padding: 1rem; background: #f3f6fa; border-radius: .5rem; white-space: pre-wrap; }
+  </style>
+</head>
+<body>
+  <h1>Manual Browser Pop-up Behavior Test</h1>
+  <p>This page compares a pop-up attempt directly associated with a user click with an attempt made later by a timer.</p>
+  <p><strong>Note:</strong> Whether a new window opens depends on browser settings and the current environment.</p>
+
+  <button id="direct">Test pop-up from a click</button>
+  <button id="delayed">Test pop-up after a delay</button>
+  <button id="clear">Clear log</button>
+
+  <h2>Test log</h2>
+  <pre id="log" aria-live="polite">Run a test to begin.</pre>
+
+  <script>
+    const log = document.getElementById('log');
+
+    function record(message) {
+      const time = new Date().toLocaleTimeString();
+      log.textContent = (log.textContent === 'Run a test to begin.' ? '' : log.textContent + '\n') + '[' + time + '] ' + message;
+    }
+
+    document.getElementById('direct').addEventListener('click', () => {
+      const popup = window.open('about:blank', '_blank', 'width=480,height=360');
+      if (popup) {
+        record('Direct click: window.open() returned a Window reference.');
+        try {
+          popup.document.title = 'Popup test window';
+          popup.document.body.innerHTML = '<p style="font-family: sans-serif">This is a manual pop-up test window. Close it when finished.</p>';
+        } catch (_) {
+          record('The new window could not be accessed; browser restrictions may apply.');
+        }
+      } else {
+        record('Direct click: window.open() returned null. The attempt may have been blocked.');
+      }
+    });
+
+    document.getElementById('delayed').addEventListener('click', () => {
+      record('Delayed test started. window.open() will run after one second.');
+      window.setTimeout(() => {
+        const popup = window.open('about:blank', '_blank', 'width=480,height=360');
+        record(popup
+          ? 'Delayed attempt: a Window reference was returned.'
+          : 'Delayed attempt: null was returned. The attempt may have been blocked.');
+        if (popup) {
+          try {
+            popup.document.title = 'Delayed popup test';
+            popup.document.body.innerHTML = '<p style="font-family: sans-serif">This is the delayed pop-up test window.</p>';
+          } catch (_) {}
+        }
+      }, 1000);
+    });
+
+    document.getElementById('clear').addEventListener('click', () => {
+      log.textContent = '';
+    });
+  </script>
+</body>
+</html>
